@@ -40,6 +40,8 @@ def validate(text: str) -> list[str]:
         problems.append("entry must be a single line")
     if text != text.strip():
         problems.append("entry has leading or trailing whitespace")
+    if any(ord(ch) < 32 for ch in text):
+        problems.append("entry contains control characters")
     return problems
 
 
